@@ -1,0 +1,466 @@
+# Comforts Unknown: Performance - 简体中文
+#
+# Each English line is followed by its translation after "=". Keep the {0}, {1:0.0}... in a translation: the mod puts
+# numbers and names there. \n is a line break. A translation left empty keeps the English.
+# Words the game itself uses are kept the same: 地层, 未植入芯片, 视线, 医疗面板, 状态图标, 布娃娃...
+
+
+# ---- Settings menu: the Video tab ----
+
+[Perf]
+= [Perf]
+
+Video: performance overlay
+= 画面：性能浮窗
+
+Faster block changes
+= 优化方块变化
+
+Whenever a block breaks or gets placed, the game sets all 4,096 tiles around it again. This mod only sets the tiles that actually changed.
+= 每当一个方块被破坏或放置时，游戏会把它周围全部 4,096 个图块重新设置一遍。本模组只设置真正发生变化的图块。
+
+Faster layer loading
+= 加快地层加载
+
+When creating a new layer, all tiles in the world are reloaded 2-3 times. Each block in the chunk is also reloaded. This mod skips the unnecessary work to reduce loading time by about a second.
+= 生成新地层时，世界中的所有图块会被重新加载 2-3 次，区块中的每个方块也会再被重新加载一遍。本模组跳过这些不必要的工作，以缩短加载时长。
+
+Faster terrain generation
+= 加快地形生成
+
+When creating a new layer, the game works out the terrain one cell at a time on one CPU core. This mod works it out on your other cores at the same time, which reduces loading time by up to 3 seconds. The terrain comes out exactly the same.
+= 生成新地层时，游戏只用一个 CPU 核心逐格计算地形。本模组同时在你的其他核心上计算，缩短加载时间。生成的地形完全一样。
+
+Faster light drawing
+= 优化光照绘制
+
+The game draws the lights again for each group of layers on screen, even when two groups get exactly the same lights. This mod draws them once and lets both groups use them.
+= 游戏会为屏幕上的每一组图层重新绘制一遍光照，即使两组得到的光照完全相同。本模组只绘制一次，让两组共用。
+
+Faster line of sight
+= 优化视线
+
+When unchipped, the game redraws the darkness behind walls every frame. This mod only redraws when you move or something happens, while also doing it more efficiently.
+= 未植入芯片时，游戏每一帧都会重绘墙后的黑暗。本模组只在你移动或有事情发生时才重绘，而且重绘得更高效。
+
+Prepare cursors while loading
+= 加载时预备光标
+
+The game prepares your cursor the first time that cursor shows up, which causes stutters. This mod loads the cursors while the layer loads to avoid those stutters.
+= 游戏会在某个光标第一次出现时才加载它，从而造成卡顿。本模组在地层加载时就载入这些光标，避免这种卡顿。
+
+Faster item updates
+= 优化物品更新
+
+Items on the ground and in the bags do a little work every frame. This mod removes the part that repeats the same thing over and over again.
+= 地上和背包里的物品每一帧都有计算要执行。本模组去掉了其中一遍又一遍重复同样事情的部分。
+
+Skip idle blood checks
+= 跳过闲置血液检查
+
+The game checks blood drops every frame even if nothing is bleeding (including your limbs and other creatures). This mod skips those checks while there are no drops.
+= 即使没有任何东西在流血（包括你的肢体和其他生物），游戏也会每一帧检查血滴。没有血滴时，本模组会跳过这些检查。
+
+Less throwaway data
+= 减少临时数据
+
+The game creates small bits of data that it throws away right after. And the game needs to clean them up every so often, which introduces stutter. This mod reuses that data to reduce stutter.
+= 游戏会产生很多用完就丢的小块数据，而且每隔一段时间就得清理它们，从而造成卡顿。本模组会重复利用这些数据，减少卡顿。
+
+Skip invisible HUD changes
+= 跳过不可见界面更新
+
+The game keeps adjusting invisible HUDs (like notifications or the sleep meter) even though they are no longer visible. This mod skips them.
+= 即使一些界面（比如通知或睡眠条）已经看不见了，游戏仍会不停地调整它们。本模组会跳过这些调整。
+
+Faster inventory slots
+= 优化物品栏格子
+
+The game rebuilds every item's description in your inventory every frame, but you can only see the description of items your mouse hovers over. This mod only rebuilds the descriptions of items you might actually look at (This is especially impactful when a big backpack with a lot of items is open).
+= 游戏每一帧都会重建物品栏里每件物品的描述，但你只能看到鼠标悬停的那件物品的描述。本模组只重建你可能真的会看的物品描述（打开装满物品的大背包时效果尤其明显）。
+
+Skip idle buildings
+= 跳过闲置建筑
+
+The game calls every building every frame, and about 90% of them are useless, so those calls are skipped.
+= 游戏每一帧都会调用每一个建筑，其中约 90% 的调用毫无用处，所以这些调用会被跳过。
+
+Faster crafting list
+= 优化制作列表
+
+Every recipe checks your items every time you refresh the crafting list (when you open it, after crafting, type in the search bar), and while the list is open the game checks every recipe's name, number and icon to see what your mouse is over, several times a frame. This mod avoids the unnecessary checks.
+= 每次刷新制作列表时（打开列表、制作之后、在搜索栏输入时），每个配方都会检查一遍你的物品；列表打开期间，游戏每帧还会多次检查每个配方的名称、数量和图标，看鼠标停在哪里。本模组省去了这些不必要的检查。
+
+Clean up memory at quiet moments
+= 在空闲时清理内存
+
+The game cleans up its memory whenever it needs to. This mod does it in quiet moments (pause menu, after a layer loads, and on the main menu) to reduce stutter.
+= 游戏会在需要时随时清理内存。本模组改在空闲的时候清理（暂停菜单、地层加载完成后以及主菜单），以减少卡顿。
+
+Skip far-away lights
+= 跳过远处光源
+
+The mod switches off light sources that can't reach the screen.
+= 本模组会关闭照不到屏幕的光源。
+
+Pause far-away sounds
+= 暂停远处声音
+
+The mod pauses sounds that are out of reach of the player (like drop capsules' hum, the wind holes in Gravel Lands and the crystals' sounds deeper down).
+= 本模组会暂停玩家听不到的声音（比如空投舱的嗡嗡声、砾石荒原里风洞的风声，以及水晶发出的声音）。
+
+Skip idle updates
+= 跳过闲置更新
+
+The game runs things every frame even when they have nothing to do, like idle jump pads and geysers, bottles in your bags, or far-away creatures it has already paused. This mod skips them until they have something to do again, so nothing you see changes. Only works solo.
+= 游戏每一帧都会运行一些无事可做的东西，比如闲置的跳板和间歇泉、背包里的瓶子，或是已经暂停了的远处生物。本模组会跳过它们，直到它们又有事可做，所以你看到的一切都不会改变。仅在单人游戏中生效。
+
+Pause idle blood effects
+= 暂停闲置血液特效
+
+Pauses blood effects that can't start bleeding yet.
+= 暂停还不能开始流血的血液特效。
+
+Skip idle animations
+= 跳过闲置动画
+
+The game animates every trap that stabs and every climbing rope every frame, even when the trap hasn't gone off and the rope has already unrolled. This mod skips those until they move.
+= 即使会穿刺的陷阱还没触发、攀爬绳早已展开，游戏仍会每一帧为它们计算动画。在它们真正动起来之前，本模组会跳过这些动画。
+
+Faster gravity crystals
+= 优化重力水晶
+
+Deeper down, crystals that pull or push look for everything around them every frame, which is slow. This mod skips that search while nothing that can move is close enough, because the crystal would only find things that can't move, and it leaves those alone.
+= 在更深的地层，会吸引或推开物体的重力水晶每一帧都要搜索周围的所有东西。附近没有能移动的东西时，本模组会跳过这次搜索，因为水晶只会找到不能移动的东西，而它本来就不会去动它们。
+
+Faster Casualties: Together
+= 优化 Casualties: Together
+
+Casualties: Together does some of its work twice; this mod does it only once and more efficiently, though the impact is minimal. Only for Together 5.5.0 and 5.5.4.
+= Casualties: Together 有些工作会做两遍；本模组只做一遍，而且做得更高效，不过效果不明显。仅适用于 Together 5.5.0 和 5.5.4。
+
+FPS counter
+= FPS 计数器
+
+Show FPS, simple as that!
+= 显示 FPS，就这么简单！
+
+Show the mod on the main menu
+= 在主菜单显示模组
+
+Shows the mod's name and version on the main menu, so you know it's running.
+= 在主菜单显示模组的名称和版本，让你知道它正在运行。
+
+Toggle the performance fixes off/on (to compare)
+= 关闭/开启性能优化（用于对比）
+
+
+# ---- Settings menu: trade-offs (off by default) ----
+
+Trade-off: line of sight redraw
+= 取舍：视线重绘
+
+Only for unchipped. As mentioned in Faster line of sight, the mod only redraws the darkness behind walls when you are moving, or something happens. Line of sight redraw redraws that darkness less often while you move. This can cause the dark edges to lag a little (more noticeable in low FPS or when you move fast).
+= 仅适用于未植入芯片。正如“优化视线”中所说，本模组只在你移动或有事情发生时才重绘墙后的黑暗。“视线重绘”会让你移动时重绘得更少。这可能会让黑暗的边缘稍有延迟（FPS 低或移动速度快时更明显）。
+
+Every frame (Original)
+= 每帧（原版）
+
+Every {0} frames
+= 每 {0} 帧
+
+Trade-off: blood stain limit
+= 取舍：血迹上限
+
+Blood stains disappear after 2 minutes in the original game. This mod makes the oldest ones disappear early once there are too many stains (only helps when a lot of blood stains are present).
+= 原版游戏中，血迹会在 2 分钟后消失。血迹太多时，本模组会让最旧的血迹提前消失（只在有大量血迹时才有帮助）。
+
+Unlimited (Original)
+= 无限制（原版）
+
+{0} at most
+= 最多 {0} 处
+
+Trade-off: physics precision
+= 取舍：物理精度
+
+How precisely the game handles physics. Expect ragdolls, limbs, and items to look weird and jitter (Not recommended since the gain is small and impacts gameplay, unless your computer is really struggling). If another mod sets the physics too (like Performance Unknown), this one leaves it to that mod.
+= 游戏处理物理的精确程度。调低后布娃娃、肢体和物品会看起来很怪，还会抖动（不推荐，因为提升很小而且会影响游戏玩法，除非你的电脑真的跑不动）。如果另一个模组（比如 Performance Unknown）也设置了物理，本选项会交给那个模组处理。
+
+Original
+= 原版
+
+Medium
+= 中
+
+Low
+= 低
+
+Trade-off: pause far-away areas
+= 取舍：暂停远处区域
+
+Ignore off-screen items and buildings until you are near them. Careful: Keeps a buffer zone around your screen so everything starts working before you see them. Aggressive: Only keeps the area around your screen running. (Things that can still reach you off-screen, like turrets and sound cannons, and machines that work off-screen, like pumps and recharging stations, still work). It will switch itself off while Casualties: Together is active.
+= 在你靠近之前，忽略屏幕外的物品和建筑。谨慎：在屏幕周围保留一圈缓冲区，让一切在你看到之前就开始运作。激进：只让屏幕周围的区域保持运行。（在屏幕外仍能影响到你的东西，比如炮塔和音波炮，以及在屏幕外也会工作的机器，比如泵和充电站，仍会照常运作。）Casualties: Together 运行时，此选项会自动关闭。
+
+Off (Original)
+= 关闭（原版）
+
+Careful
+= 谨慎
+
+Aggressive
+= 激进
+
+Trade-off: load sounds while loading
+= 取舍：加载时预载声音
+
+The game loads a sound the first time it gets played, causing stutters. This mod loads all sounds when a level loads. But it will make the first level's loading about 2 seconds slower and take up more memory (about 155 MB).
+= 游戏会在声音第一次播放时才加载它，从而造成卡顿。本模组会在关卡加载时载入所有声音，但第一个关卡的加载会慢约 2 秒，并占用更多内存（约 155 MB）。
+
+Trade-off: co-op movement at Together's rate
+= 取舍：联机移动按 Together 的频率发送
+
+Casualties: Together (5.5.0 and 5.5.4) sends your movement every single frame. This mod decreases this rate for less network traffic and less work for the host. May cause the host to see you move slightly less smoothly (Works best when every player turns it on, the host too).
+= Casualties: Together（5.5.0 和 5.5.4）每一帧都会发送你的移动数据。本模组降低发送频率，以减少网络流量和房主的负担。房主看到你的移动可能会稍微不那么流畅（所有玩家都开启时效果最好，房主也一样）。
+
+
+# ---- Settings menu: the performance overlay's page ----
+
+Performance overlay
+= 性能浮窗
+
+A detailed, customizable stats screen, kind of like Minecraft's F3. Shows your FPS, graphs of recent frames, how often the game cleans up memory, and which options are on.
+= 一个详细、可自定义的数据面板，有点像 Minecraft 的 F3。显示你的 FPS、最近帧的图表、游戏清理内存的频率，以及开启了哪些选项。
+
+Customize performance overlay
+= 自定义性能浮窗
+
+Customize
+= 自定义
+
+Choose what the performance overlay shows, its size and where it sits. The overlay appears next to the menu and changes as you go.
+= 选择性能浮窗显示的内容、大小和位置。浮窗会显示在菜单旁边，并随你的调整实时变化。
+
+Show/hide performance overlay
+= 显示/隐藏性能浮窗
+
+Back to the Video tab
+= 返回画面选项卡
+
+Back
+= 返回
+
+Size
+= 大小
+
+Size of the performance overlay, its graphs and text together.
+= 性能浮窗的大小，包括图表和文字。
+
+Background opacity
+= 背景不透明度
+
+How dark the box behind the overlay is, from see-through (0%) to solid black (100%).
+= 浮窗背景的深浅：从完全透明（0%）到纯黑（100%）。
+
+In the top-right corner
+= 固定在右上角
+
+Keeps the overlay in the top-right corner, left of the depth bar. Off: place it with the two sliders below.
+= 将浮窗固定在右上角、深度条的左边。关闭后用下面的两个滑块设置位置。
+
+Place, left to right
+= 水平位置
+
+From the left edge (0%) to the right edge (100%). Only when the overlay isn't in the top-right corner.
+= 从左边缘（0%）到右边缘（100%）。仅在浮窗不固定在右上角时可用。
+
+Place, top to bottom
+= 垂直位置
+
+From the top (0%) to the bottom (100%). Only when the overlay isn't in the top-right corner.
+= 从顶部（0%）到底部（100%）。仅在浮窗不固定在右上角时可用。
+
+Graph of recent frames
+= 最近帧图表
+
+The last 5 seconds of frames: bars above the line are below 60 FPS, and a white tick marks each memory clean-up.
+= 最近 5 秒的帧：超过横线表示低于 60 FPS，每条白色刻度表示一次内存清理。
+
+FPS graph
+= FPS 图表
+
+Frames per second over the last 30 seconds (blue while the compare key has the fixes off).
+= 最近 30 秒的 FPS（用对比键关闭优化时显示为蓝色）。
+
+Memory clean-ups
+= 内存清理
+
+How often the game stops to clean up its memory (a tiny stutter each time).
+= 游戏停下来清理内存的频率（每次都会有一下轻微的卡顿）。
+
+New data per frame
+= 每帧新数据
+
+How much new data each frame makes: what the memory clean-ups have to clear away (it can miss some, so it may be more).
+= 每一帧产生多少新数据，也就是内存清理要清掉的东西（可能会漏掉一些，所以实际可能更多）。
+
+Script memory
+= 脚本内存
+
+How much memory the game's scripts (and mods) hold, including what the next memory clean-up will clear. Textures, sounds and the like aren't counted.
+= 游戏脚本（以及模组）占用了多少内存，包括下一次内存清理会清掉的部分。贴图、声音等不计算在内。
+
+Line of sight
+= 视线
+
+Whether the darkness beyond walls is drawn (only while you're unchipped), and how often it's redrawn. In a run.
+= 是否在绘制墙后的黑暗（仅在未植入芯片时），以及重绘的频率。
+
+Lights, scripts and effects skipped
+= 跳过的光源、脚本和特效
+
+How many far-away lights, idle scripts and idle blood effects the mod is skipping right now. In a run.
+= 模组当前跳过了多少远处光源、闲置脚本和闲置血液特效。
+
+Game speed
+= 游戏速度
+
+The game speed, while it's fast-forwarded.
+= 快进时的游戏速度。
+
+Mod on or off
+= 模组开关状态
+
+Whether the mod's fixes are on, and the key that switches them off to compare.
+= 模组的优化是否开启，以及用来关闭它们进行对比的按键。
+
+Trade-offs in use
+= 使用中的取舍
+
+Which trade-offs are on, if any.
+= 开启了哪些取舍（如果有的话）。
+
+This mod's per-frame code
+= 本模组的每帧代码
+
+How long this mod's per-frame code takes each frame (its changes inside the game's own code aren't counted).
+= 本模组的每帧代码每帧耗时多少（它对游戏自身代码的改动不计算在内）。
+
+Graph legend
+= 图表图例
+
+What the white ticks and the line in the graph of recent frames mean (shown with that graph).
+= 最近帧图表里白色刻度和横线的含义（与该图表一起显示）。
+
+
+# ---- The performance overlay (F3) ----
+
+{0:0} FPS  |  {1:0.00} ms  |  slowest 1%: {2:0.0} ms
+= {0:0} FPS  |  {1:0.00} ms  |  最慢 1%：{2:0.0} ms
+
+FPS, last 30 s (graph top: {0:0})
+= FPS，最近 30 秒（图表上限：{0:0}）
+
+# {0} and {1} make "blue" blue.
+{0}blue{1}: fixes off ({2})
+= {0}蓝色{1}：优化已关闭（{2}）
+
+Memory clean-ups: {0:0.0} per second ({1} since opened)
+= 内存清理：每秒 {0:0.0} 次（打开后共 {1} 次）
+
+New data: at least {0:0.0} KB per frame
+= 新数据：每帧至少 {0:0.0} KB
+
+Script memory: {0:0} MB
+= 脚本内存：{0:0} MB
+
+Line of sight: {0} rays, redrawn {1}% of frames
+= 视线：{0} 条射线，{1}% 的帧重绘
+
+Line of sight: {0} rays
+= 视线：{0} 条射线
+
+(fix off)
+= （优化已关闭）
+
+Line of sight: off
+= 视线：关闭
+
+2D lights: {0} on, {1} far ones skipped
+= 2D 光源：{0} 个开启，跳过 {1} 个远处光源
+
+Idle scripts skipped: {0} of {1}
+= 跳过的闲置脚本：{0} / {1}
+
+Idle blood effects paused: {0} of {1}
+= 暂停的闲置血液特效：{0} / {1}
+
+Idle animations skipped: {0} of {1}
+= 跳过的闲置动画：{0} / {1}
+
+Game speed: x{0:0}
+= 游戏速度：x{0:0}
+
+Performance fixes: ON
+= 性能优化：开启
+
+Performance fixes: OFF, original game
+= 性能优化：关闭 (原版游戏)
+
+({0} to compare)
+= （按 {0} 对比）
+
+Trade-off: line of sight every {0} frames
+= 取舍：每 {0} 帧重绘视线
+
+Trade-off: {0} blood stains at most
+= 取舍：最多 {0} 处血迹
+
+Trade-off: physics medium
+= 取舍：中物理精度
+
+Trade-off: physics low
+= 取舍：低物理精度
+
+Trade-off: far-away pause, careful ({0} asleep)
+= 取舍：暂停远处区域，谨慎（{0} 个已暂停）
+
+Trade-off: far-away pause, aggressive ({0} asleep)
+= 取舍：暂停远处区域，激进（{0} 个已暂停）
+
+Trade-off: sounds loaded while loading
+= 取舍：加载时预载声音
+
+This mod's per-frame code: {0:0.000} ms
+= 本模组的每帧代码：{0:0.000} ms
+
+Ticks: memory clean-ups  |  line: 60 FPS
+= 刻度：内存清理  |  横线：60 FPS
+
+# On the overlay's page, a line with nothing to show yet says when it shows: "Game speed: (shown while fast-forwarded)".
+{0}: (shown {1})
+= {0}：（{1}显示）
+
+in a run
+= 游戏中
+
+while fast-forwarded
+= 快进时
+
+Trade-offs
+= 取舍
+
+when one is on
+= 有取舍开启时
+
+
+# ---- The compare key's notice ----
+
+{0} is OFF: you're playing the original game (press {1} to turn it back on)
+= {0} 已关闭：你正在玩原版游戏（按 {1} 重新开启）
+
+the compare key
+= 对比键
+
+{0} is ON
+= {0} 已开启
